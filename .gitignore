@@ -7,3 +7,7 @@ web/data/
 __pycache__/
 # local tooling
 .claude/settings.local.json
+
+# private stats link
+worker/stats-link.txt
+worker/.wrangler/

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS daily (
+  day     TEXT PRIMARY KEY,   -- YYYY-MM-DD, Danish time
+  views   INTEGER NOT NULL DEFAULT 0,
+  uniques INTEGER NOT NULL DEFAULT 0
+);

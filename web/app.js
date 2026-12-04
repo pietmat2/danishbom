@@ -15,6 +15,10 @@ const KIND = {
   unknown:     { da: "Ukendt type",      en: "Type not recorded in OpenStreetMap" },
 };
 const STATUS_COLOR = { closed: "#D7192A", soon: "#F2A900", open: "#0E8A4F", quiet: "#9A9A96" };
+// Live-delay relay: the Cloudflare Worker named in <meta name="danishbom-api"> when hosted online;
+// on localhost the delays come from server.py on the same origin.
+const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" :
+  (document.querySelector('meta[name="danishbom-api"]')?.content || "");
 const SOON_S = 180, QUIET_S = 3600, MERGE_GAP_S = 20, TRAIN_LEN_M = 120;
 
 const state = {
@@ -131,7 +135,7 @@ async function pollLive() {
   const { stations, trains } = liveTargets();
   if (!trains.length) return;
   try {
-    const r = await fetch(`api/delays?stations=${stations.join(",")}&trains=${trains.join(",")}`);
+    const r = await fetch(`${API_BASE}api/delays?stations=${stations.join(",")}&trains=${trains.join(",")}`);
     const j = await r.json();
     Object.assign(state.live.trains, j.trains);
     state.live.at = now(); state.live.ok = true;
@@ -144,7 +148,7 @@ async function pollLive() {
 
 async function initLive() {
   try {
-    const r = await fetch("api/status");
+    const r = await fetch(`${API_BASE}api/status`);
     if (r.ok) state.live.mode = (await r.json()).mode;
   } catch (e) { /* static hosting: no server, timetable only */ }
   const el = $("#live-info");
@@ -479,7 +483,17 @@ function tick(full = false) {
   tickN++;
 }
 
+/** Anonymous visitor count: one ping per page load; the first visit of the day is flagged as unique.
+ *  Only a date is kept in this browser (localStorage) — no cookies, nothing personal is sent. */
+function countVisit() {
+  if (!API_BASE) return;
+  const today = dkDate(0), first = localStorage.getItem("danishbom.lastVisit") !== today;
+  localStorage.setItem("danishbom.lastVisit", today);
+  fetch(`${API_BASE}api/hit${first ? "?u=1" : ""}`, { method: "POST", mode: "no-cors", keepalive: true }).catch(() => {});
+}
+
 async function main() {
+  countVisit();
   bindSettings();
   try {
     await loadData();

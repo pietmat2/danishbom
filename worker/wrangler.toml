@@ -1,0 +1,22 @@
+name = "danishbom-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://pietmat2.github.io"
+# Fake delays for testing without an API key: set DEMO = "1". Leave off in production.
+DEMO = "0"
+
+# The Rejseplanen key is a secret, never in this file:
+#   npx wrangler secret put REJSEPLANEN_API_KEY      (run inside the worker/ folder)
+
+[observability]
+enabled = true
+
+# Private visitor counter: daily page views and unique visitors (no cookies, no IPs stored).
+# Stats page: /stats?key=<STATS_KEY secret>
+[[d1_databases]]
+binding = "STATS"
+database_name = "danishbom-stats"
+database_id = "1da0e2fe-f29c-4c3c-99d1-1c5d98e2173e"

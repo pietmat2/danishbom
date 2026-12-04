@@ -1,0 +1,9 @@
+# secrets
+rejseplanen.key
+# large / generated data (rebuilt by the GitHub Action)
+data/raw/GTFS.zip
+data/cache/
+web/data/
+__pycache__/
+# local tooling
+.claude/settings.local.json

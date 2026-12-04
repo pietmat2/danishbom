@@ -1,0 +1,52 @@
+name: Build data and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 2 * * *"   # every night: fresh timetable window and crossings
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download national timetable (Rejseplanen GTFS)
+        run: curl -sSfL --retry 4 --retry-delay 20 -o data/raw/GTFS.zip https://www.rejseplanen.info/labs/GTFS.zip
+
+      - name: Refresh level crossings from OpenStreetMap (keeps the committed copy if Overpass is busy)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/fetch_crossings.py --attempts 6
+
+      - name: Build crossing schedules
+        run: python scripts/build_data.py --days 14
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

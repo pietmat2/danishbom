@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bomtid",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["server.py", "--port", "8765"],
+      "port": 8765
+    },
+    {
+      "name": "bomtid-demo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["server.py", "--demo", "--port", "8766"],
+      "port": 8766
+    }
+  ]
+}

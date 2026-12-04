@@ -5,6 +5,7 @@
  * departure boards (with the secret key, which never reaches browsers), caches each board briefly,
  * and answers with per-train delays.
  *
+ *   GET /   redirects to the website
  *   GET /api/status
  *       {"live": bool, "mode": "live" | "demo" | "off"}
  *   GET /api/delays?stations=8600719,8600717&trains=2153,130061
@@ -24,6 +25,7 @@ const API = "https://www.rejseplanen.dk/api/departureBoard";
 const STATION_TTL = 45;        // seconds a station's departure board is reused
 const MAX_STATIONS = 16;       // per request, protects the API quota
 const ID_RE = /^[0-9A-Za-z]{1,12}$/;
+const SITE_URL = "https://pietmat2.github.io/danishbom/";
 
 export default {
   async fetch(request, env, ctx) {
@@ -32,6 +34,8 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/api/hit" && request.method === "POST") return countHit(request, url, env, ctx, cors);
     if (url.pathname === "/stats") return statsPage(url, env);
+    // the bare address is not a page: send people to the website
+    if (url.pathname === "/" && request.method === "GET") return Response.redirect(SITE_URL, 302);
     if (request.method !== "GET") return json({ error: "method not allowed" }, 405, cors);
 
     const mode = env.REJSEPLANEN_API_KEY ? "live" : env.DEMO === "1" ? "demo" : "off";

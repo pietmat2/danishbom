@@ -140,6 +140,41 @@ table.trains td.in { text-align: right; color: var(--muted); white-space: nowrap
 tr.cancelled td { opacity: .55; }
 tr.cancelled td.t { text-decoration: line-through; }
 
+/* ---------- tabs + route check ---------- */
+.tabs { display: flex; gap: 4px; background: var(--platform); border-radius: 999px; padding: 4px; margin-bottom: 16px; }
+.tabs button { flex: 1; background: transparent; justify-content: center; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.trip { display: flex; flex-direction: column; gap: 8px; }
+.field { display: flex; align-items: center; gap: 8px; }
+.field label { width: 40px; font-size: 13px; color: var(--muted); flex: none; }
+.ac { position: relative; flex: 1; min-width: 0; }
+.ac input { width: 100%; height: 46px; padding: 0 16px; border: 0; border-radius: 999px; font: 400 16px "Jost", sans-serif; background: var(--platform); color: var(--ink); }
+.ac input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.suggest { position: absolute; left: 0; right: 0; top: 50px; z-index: 50; list-style: none; margin: 0; padding: 6px; background: var(--paper);
+  border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.16); max-height: 280px; overflow-y: auto; }
+.suggest li { padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+.suggest li[data-i]:hover { background: var(--platform); }
+button.icon { width: 44px; padding: 0; justify-content: center; flex: none; }
+.seg { display: flex; gap: 4px; background: var(--platform); border-radius: 999px; padding: 4px; margin-left: 48px; }
+.seg button { flex: 1; justify-content: center; background: transparent; min-height: 38px; }
+.seg button[aria-pressed="true"] { background: var(--paper); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.hint { margin: 0 0 0 48px; }
+#route-result { margin-top: 16px; }
+.route-meta { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.advice { border-radius: 20px; padding: 18px 20px; color: #fff; }
+.advice.open { background: var(--green); }
+.advice.soon { background: var(--amber); color: var(--ink); }
+.advice.closed { background: var(--red); }
+.advice .label { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.advice .big { font-size: 32px; font-weight: 400; letter-spacing: -0.6px; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.advice .small { font-size: 14px; margin-top: 6px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.strip { display: grid; grid-template-columns: repeat(61, minmax(0, 1fr)); gap: 1px; height: 28px; border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
+.strip i { display: block; }
+.route-actions { display: flex; gap: 8px; margin: 14px 0 6px; }
+.route-actions button[disabled] { opacity: .6; cursor: default; }
+#trips .del { width: 44px; padding: 0; justify-content: center; background: transparent; flex: none; }
+#trips li { padding-right: 0; }
+
 /* ---------- settings ---------- */
 .settings { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; }
 .settings summary { cursor: pointer; font-weight: 500; min-height: 28px; }

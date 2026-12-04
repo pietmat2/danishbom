@@ -188,7 +188,7 @@ function initMap() {
   }).addTo(map);
   renderer = L.canvas({ padding: 0.3 });
   for (const c of state.crossings) {
-    const m = L.circleMarker([c.lat, c.lon], { renderer, radius: 6, weight: 2, color: "#fff", fillOpacity: 1, fillColor: STATUS_COLOR.quiet });
+    const m = L.circleMarker([c.lat, c.lon], { renderer, radius: 6, weight: 2, color: "#fff", fillOpacity: 1, fillColor: STATUS_COLOR.quiet, bubblingMouseEvents: false });
     m.bindTooltip("", { className: "ct", direction: "top", offset: [0, -6] });
     m.on("click", () => select(c.id, false));
     m.on("tooltipopen", () => m.setTooltipContent(tooltipHtml(c)));
@@ -239,6 +239,7 @@ function select(id, fly = true) {
   const c = state.byId.get(String(id));
   if (!c) return;
   state.selected = c;
+  window.showTab?.("cross");
   history.replaceState(null, "", `#c=${c.id}`);
   setTimeout(pollLive, 0);
   if (fly) map.flyTo([c.lat, c.lon], Math.max(map.getZoom(), 15), { duration: 0.8 });
@@ -474,6 +475,7 @@ function tick(full = false) {
   renderDetail();
   blinkMarkers();
   if (full || tickN % 2 === 0) { refreshMarkers(); renderFavs(); renderList(); }
+  window.routeTick?.(full);
   tickN++;
 }
 
@@ -486,6 +488,7 @@ async function main() {
     throw e;
   }
   initMap();
+  window.initRoute?.();
   $("#loading").hidden = true;
   bindList($("#list")); bindList($("#favorites"));
   $("#search").addEventListener("input", () => { state.near = null; renderList(); });

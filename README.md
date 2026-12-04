@@ -32,6 +32,14 @@ weekly). Re-run `build_data.py` at least weekly so the 14-day window stays curre
    train, up again once a ~120 m train has cleared at its estimated speed. Crossings reached shortly after a
    station close while the train is still at the platform. Trains that follow closely are merged into one closure.
 
+## Route check
+
+The *Route check* tab takes a start and destination (address search via Photon, "my location", or a pin on
+the map), routes it by car or bike with OSRM (routing.openstreetmap.de), finds every level crossing the route
+drives over, and replays the trip against the predicted closures for every departure in the next 30 minutes:
+how long you'd wait if you left now, how long a clear run lasts, and when to leave for one. Trips can be saved;
+everything stays in the browser (localStorage). Drive times exclude traffic.
+
 ## Known limits
 
 - Timetable only: **delays, cancellations, freight and engineering trains are not included**.

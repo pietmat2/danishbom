@@ -31,6 +31,12 @@
       <p class="tag">Know when the barrier closes — before you reach it.</p>
     </header>
 
+    <div class="tabs" role="tablist" aria-label="View">
+      <button type="button" role="tab" id="tab-cross" aria-selected="true" aria-controls="pane-cross">Crossings</button>
+      <button type="button" role="tab" id="tab-route" aria-selected="false" aria-controls="pane-route">Route check</button>
+    </div>
+
+    <div id="pane-cross" role="tabpanel" aria-labelledby="tab-cross">
     <div class="search">
       <label class="sr-only" for="search">Search crossings</label>
       <input id="search" type="search" placeholder="Station, line or crossing" autocomplete="off">
@@ -53,6 +59,42 @@
       <h2 id="list-title">Crossings in view</h2>
       <ul id="list" class="list"></ul>
     </section>
+    </div>
+
+    <div id="pane-route" role="tabpanel" aria-labelledby="tab-route" hidden>
+      <div class="trip">
+        <div class="field">
+          <label for="r-from">From</label>
+          <div class="ac">
+            <input id="r-from" type="text" placeholder="Start address" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="r-from-s">
+            <ul id="r-from-s" class="suggest" role="listbox" hidden></ul>
+          </div>
+          <button type="button" id="r-here" class="icon" aria-label="Use my location">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>
+          </button>
+        </div>
+        <div class="field">
+          <label for="r-to">To</label>
+          <div class="ac">
+            <input id="r-to" type="text" placeholder="Destination" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="r-to-s">
+            <ul id="r-to-s" class="suggest" role="listbox" hidden></ul>
+          </div>
+          <button type="button" id="r-swap" class="icon" aria-label="Swap start and destination">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>
+          </button>
+        </div>
+        <div class="seg" id="r-mode" role="group" aria-label="Travel mode">
+          <button type="button" data-mode="car" aria-pressed="true">Car</button>
+          <button type="button" data-mode="bike" aria-pressed="false">Bike</button>
+        </div>
+        <p class="muted hint">Or tap the map to drop a pin.</p>
+      </div>
+      <div id="route-result" aria-live="polite"></div>
+      <section id="trips-section" hidden>
+        <h2>Saved trips</h2>
+        <ul id="trips" class="list"></ul>
+      </section>
+    </div>
 
     <details class="settings">
       <summary>Estimate settings</summary>
@@ -99,5 +141,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
+  <script src="route.js"></script>
 </body>
 </html>
